@@ -88,37 +88,74 @@ text it has not trained on.
 
 ## Mission 02 · Invent an Alphabet
 
-**Date completed:** [Date]
-**Checkpoint passed:** [Yes / No]
+**Date completed:** December 16, 2026
+**Checkpoint passed:** Yes
 
 ### Checkpoint Evidence
-[Paste the checkpoint output here, or describe your screenshot]
 
+Vocabulary size: 65
+Token IDs for hello: [46, 43, 50, 50, 53]
+Decoded text: hello
+All three checkpoint assertions passed.
+Mission 2 passed.
 
 ### Experiment
 
 **What I changed:**
-[Describe changing BLOCK_SIZE to 8, then 64]
+
+I changed BLOCK_SIZE from 128 to 8 and then to 64.
+I kept BATCH_SIZE at 64.
 
 **What I expected:**
-[What did you think would change?]
+
+I expected the smaller block size to provide less
+information for the LLM to work with. I initially
+thought this might make it more precise.
 
 **What actually happened:**
-[Paste both decoded rows]
+
+Block size 8:
+
+'note\nThe'
+
+Tensor shape: [64, 8]
+Vocabulary size: 65
+
+Block size 64:
+
+'herd; a man, they say, that from\nvery nothing, and beyond the im'
+
+Tensor shape: [64, 64]
+Vocabulary size: 65
 
 **My interpretation:**
-[What changed when context length changed? What stayed the same? Why?]
+
+The vocabulary remained the same, but the amount
+of context increased. With a larger block size,
+the LLM can use more information to help predict
+the next character.
 
 ### Comprehension Questions
 
 **1. Why do we use character tokens instead of words or subwords in this project?**
-[Your answer]
+
+We use character tokens because the LLM processes
+numbers instead of text. Each character is represented
+by a number. Using individual characters instead of
+words or subwords keeps the vocabulary small and
+makes the tokenizer easier to understand.
 
 **2. What does it mean if encode → decode changes the phrase?**
-[Your answer]
+
+If encoding and decoding changes the original
+phrase, it means the tokenizer is not preserving
+the original information correctly.
 
 **3. What does BLOCK_SIZE control, and what does BATCH_SIZE control?**
-[Your answer]
+
+Block size is the number of tokens that can fit
+into a sequence, and batch size is the total
+number of sequences processed together.
 
 ---
 
