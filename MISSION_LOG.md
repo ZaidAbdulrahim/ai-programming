@@ -161,37 +161,131 @@ number of sequences processed together.
 
 ## Mission 03 · Make It Speak Badly
 
-**Date completed:** [Date]
-**Checkpoint passed:** [Yes / No]
+**Date completed:** December 16, 2026
+**Checkpoint passed:** Yes
 
 ### Checkpoint Evidence
-[Paste the before/after generation output and loss values here]
 
+Logits shape: [32, 64, 65]
+Initial loss: 4.6488
+Trainable parameters: 4,225
+
+Training loss:
+- Step 0: 4.6555
+- Step 100: 3.5420
+- Step 200: 2.9538
+- Step 300: 2.6690
+- Step 400: 2.5423
+
+Before training (excerpt):
+
+xziDYqLloJCfdX?ay:vw:d&IAW
+
+After training:
+
+ROMEO:
+
+K:
+YOLIfe
+Thand nd f my char nd, ozoutnqurnd fe t y e tar ENTo lamstoz!qurd cty wetCallG plgnd heere, t toTithu
+Lereie t
+
+NUSIOfeandaBEnde lzlercthin ?
+NI hareng n?
+
+WhenPUn if lycusthothunir his, bd sWen codith h husuFOounomy he ;
+We wxFLETaren: mnd bek th aag wends
+Thesitobuncomay IS: whedeals bJUCESo d arve fas'
+Souseeron pM.
+Wht f cf wat ofJUSSht thas bisemase meriWAMyo-higatoFro wiWd dje ldi
 
 ### Experiment
 
 **What I changed:**
-[Describe training one model for 20 steps and another for 500]
+
+I trained one bigram model for 20 steps and another
+for 500 steps using the same initial seed, prompt,
+learning rate, batch size, and block size.
 
 **What I expected:**
-[What did you think would differ between the two?]
+
+After 500 steps, I expected better progress and
+more recognizable sequences because the model
+had more time to train.
 
 **What actually happened:**
-[Paste both generated outputs]
+
+20 steps - Last batch loss: 4.4854
+
+ROMEO:
+
+KhDYquXfU
+zdfCaTnawPb&IAW:cG'K.HcSkJWCnqCOn'd.WkEVoye?xabMERgZ&dNxxgrX!qBrSRjIY?-
+DC;i'Gk$,gnl3As?k
+u:j!EWTiQ'u
+ceuAie3 
+KmWcQHERF&FQBr&$RLUzJPDcV,B!M?boy:nxrfng u?Wrz
+SFPvnOWXhGY?,utbkLU.c&hOVzJ,nbqcQWeERssdH?R ;.WCTuEOhHw;fZWCSgY
+WOP,ubL
+Kb
+
+M: mByZYRkPMpDaqg ,FE
+s
+ghvCOjXD3;.cNwyZNbGTT'Y3LY-s bJBuBQo dxxxvTwfcV'rS-cbIeKpz :cQYhptDfqcfgha-MTBJSSXh
+LoUOMfciUpwKP&I
+MrBW&Mbo-hSk-KoFAcVU.WdJqjG lcQ
+
+500 steps - Last batch loss: 2.5339
+
+ROMEO:
+
+K:
+YOLIf avefowind f my ch s n.
+AShoutnquOnd fe t o e tar heed lamstoX!qurd ctak-
+tCallGHELgnd heere, t!
+Whit'u
+Lereie  
+
+NUSIOfoondat nde lzJO:cthil wboughar ng n d p, wavn if lfe, thothunir his, bqusWen codith h noureasanomy he llWe wut 
+Taren: mnd bes tm ang wen
+s
+ThesitobutucNay IS: whedea-s bJBust tho wve fas'
+Souseeron pand pt f ce wat oftistht thas biseIOPARDWriWAMyo-higatondo wiWdJUS: l'd
 
 **My interpretation:**
-[Be specific about spelling, spacing, punctuation, and letter combinations. "It got better" is not enough.]
+
+After 500 training steps compared to 20 training
+steps, spelling improved somewhat, but not drastically.
+Most words were still spelled incorrectly, but spaces
+were used more naturally, and there were fewer
+unnecessary punctuation marks. The loss decreased,
+but the model was still unable to produce complete,
+meaningful sentences.
 
 ### Comprehension Questions
 
 **1. Why build a bigram model first when we know it will be bad?**
-[Your answer]
+
+Starting with a simple bigram model rather than a
+complete Transformer allows us to test each piece
+and correct errors one at a time. If we started
+with a complete Transformer, we could encounter
+many errors and not know where to begin troubleshooting.
 
 **2. What are logits?**
-[Your answer]
+
+Logits are raw prediction scores that the softmax
+function converts into probabilities. These scores
+can be positive or negative. Once converted into
+probabilities, they must add up to 100%.
 
 **3. What are the five important actions in the training loop?**
-[Your answer]
+
+1. Predict the next token.
+2. Measure the loss.
+3. Clear the previous gradients.
+4. Backpropagate to calculate new gradients.
+5. Update the model's weights.
 
 ---
 
