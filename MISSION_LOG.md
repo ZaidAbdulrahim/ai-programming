@@ -386,39 +386,64 @@ from knowing the answer before making a prediction.
 
 ## Mission 05 · Teach It What Matters
 
-**Date completed:** [Date]
-**Checkpoint passed:** [Yes / No]
+**Date completed:** December 16, 2026
+**Checkpoint passed:** Yes
 
-### Checkpoint Evidence
-[Describe your attention map—is it lower triangular? Include screenshot if possible]
+### Checkpoint evidence
 
+- Input shape: [32, 64, 64]
+- Output shape: [32, 64, 16]
+- Attention weights: [32, 64, 64]
+- Head size: 16
+- Dropout: 0.0
+- Attention map displayed a lower-triangular pattern.
+- Future positions received zero attention weight.
 
 ### Experiment
 
-**What I changed:**
-[Describe removing the causal mask]
+What I changed:
 
-**What I expected:**
-[What did you think would happen?]
+I temporarily removed the causal restriction by filling
+the mask with ones and plotted another attention map.
 
-**What actually happened:**
-[Describe what the code did and what the map showed]
+Prediction:
 
-**My interpretation:**
-[Why does a low loss alone not prove that a language-model setup is valid?]
+I expected the dark area above the diagonal to light up
+because future characters would become accessible.
 
-### Comprehension Questions
+Results:
 
-**1. What are query, key, and value in one sentence each?**
-[Your answer]
+The original attention map was lower triangular.
+After removing the causal restriction, attention weights
+appeared above the diagonal. The original mask was
+restored after the experiment.
 
-**2. Why do we scale the dot products by head_size ** -0.5?**
-[Your answer]
+Interpretation:
 
-**3. Why must the mask be applied before softmax?**
-[Your answer]
+Without the causal mask, the model would be able to see
+future characters ahead of time. A low loss would be
+misleading because the model already has access to the
+information it is supposed to predict.
 
----
+### Comprehension questions
+
+1. What are query, key, and value in one sentence each?
+
+Query is what the model is looking for.
+Key describes what information a token can match.
+Value is the actual information that the token provides.
+
+2. Why do we scale the dot products by head_size ** -0.5?
+
+We scale the dot products to keep the scores from becoming
+too large. This prevents extreme attention weights and
+helps make training more stable.
+
+3. Why must the causal mask be applied before softmax?
+
+The causal mask must be applied before softmax so future
+characters receive zero attention weight and only the
+current and previous characters influence the prediction.
 
 ## Mission 06 · Assemble the Transformer
 
