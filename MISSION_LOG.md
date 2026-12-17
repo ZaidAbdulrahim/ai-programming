@@ -291,40 +291,98 @@ probabilities, they must add up to 100%.
 
 ## Mission 04 · Give It a Memory
 
-**Date completed:** [Date]
-**Checkpoint passed:** [Yes / No]
+**Date completed:** December 16, 2026
+**Checkpoint passed:** Yes
 
-### Checkpoint Evidence
+### Checkpoint evidence
 
-[Paste the shape output here]
-
+- Token IDs: [32, 64]
+- Token vectors: [32, 64, 64]
+- Context vectors: [32, 64, 64]
+- Logits: [32, 64, 65]
+- Checkpoint passed.
 
 ### Experiment
 
-**What I changed:**
-[Describe replacing the causal matrix with an identity matrix]
+What I changed:
+I replaced the causal averaging matrix with an identity matrix.
 
-**What I expected:**
-[What did you think would happen to loss and generation?]
+Prediction:
+I expected the causal averaging model to perform better
+because it has memory of previous characters.
 
-**What actually happened:**
-[Paste both results—identity vs. causal]
+Both models were trained for 500 steps using the same
+learning rate of 0.001 and random seed of 42.
 
-**My interpretation:**
-[Why did the results differ, or not differ? What does this tell you about context?]
+Final training batch loss:
+- Causal averaging: 3.1424
+- Identity matrix: 2.5156
 
-### Comprehension Questions
+Causal averaging generated text:
 
-**1. Why is a token ID not enough—why do we need embeddings?**
-[Your answer]
+    ROMEO:
+ :itlo lfe
+ dfoayn w  nyer: r nwototoaan y nm ne o oyeieaa reed lamhgr ,qdrdoota d
+tmaor kungnl nsei
+utt!
+WTi 'u
+nereie  
+dmUInem:oniah neRL flhnct,te ebo ahprfng n erI
+hnavn id lfc,utu tyunie  ia,nodcsWeh osdied h nuyu aoanogt hnglnWlg utd
+.a
+snt sny t k tm aao wFI
+s
+oqesitobsou mayrIbe ToYdeals b w ed  doaevfwfcs'rS
+eoeerre :M.b pt f cf maaeoftioth
+so
+hMfriseIsse 
+rr
+WBtbo-hioMaoF,o hIWd dA  lci
 
-**2. Why is position information necessary? (Think about "dog bites man" vs. "man bites dog")**
-[Your answer]
+Identity matrix generated text:
 
-**3. What does the lower-triangular matrix enforce?**
-[Your answer]
+    ROMEO:
 
----
+K:
+YOLIfe
+Tofowindwe my char nd, otoutnqurnd fe t y e tar ENed lampir cqurd ct be thall k tgnd henorut thoour'u
+Lereie t
+
+NUSIOM:
+IAn's, bu flercthin wboughareng n d p, wave if lfe, thothenir his, buccoun codith h noureasanomy he lloll,
+Fe
+Thesit me d ff th aal wends
+Thesitobutuckny IS: wouteals brt st thadevespe '
+Soeseeron pand pt f ce mat oftistht thas bisewase merindobo-he,-wondo wes fak we
+B
+
+Interpretation:
+The identity model performed better than the causal
+averaging model. I believe some characters should receive
+more importance than others, so by giving every character
+the exact same weight, the causal model may have thrown
+off the results.
+
+### Comprehension questions
+
+1. Why is a token ID not enough?
+
+A token ID only identifies the character. We need a vector
+of learnable values so the model can learn more information
+about the character and its relationships with other characters.
+
+2. Why is position information necessary?
+
+Position information is very important because by switching
+the positions of certain words, you can change the meaning
+of a sentence even though the words remain the same.
+
+3. What does the lower-triangular matrix enforce?
+
+The lower-triangular matrix allows the model to use the
+current and previous characters as memory while preventing
+it from seeing future characters. This prevents the model
+from knowing the answer before making a prediction.
 
 ## Mission 05 · Teach It What Matters
 
