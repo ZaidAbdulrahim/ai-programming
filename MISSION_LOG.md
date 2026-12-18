@@ -447,37 +447,52 @@ current and previous characters influence the prediction.
 
 ## Mission 06 · Assemble the Transformer
 
-**Date completed:** [Date]
-**Checkpoint passed:** [Yes / No]
+**Date completed:** December 18, 2026
+**Checkpoint passed:** Yes
 
 ### Checkpoint Evidence
-[Paste the logits shape, loss value, and parameter count here]
 
+- Logits shape: torch.Size([64, 128, 65])
+- Initial loss: 4.176362037658691
+- Total parameters: 824,897
+- Embedding dimensions: 128
+- Attention heads: 4
+- Transformer blocks: 4
+- Dropout: 0.15
 
 ### Experiment
 
 **What I changed:**
-[Describe printing parameter counts for one, two, and four layers]
+
+I created models with one, two, and four Transformer blocks and printed their parameter counts without training them.
 
 **What I expected:**
-[Which parts did you think would grow with depth?]
+
+I expected the parameter count to increase because each additional Transformer block contains its own trainable parameters.
 
 **What actually happened:**
-[Paste the parameter counts for each layer count]
+
+- 1 layer: 231,233 parameters
+- 2 layers: 429,121 parameters
+- 4 layers: 824,897 parameters
 
 **My interpretation:**
-[Which parts grow with depth? Which model will train more slowly and why?]
+
+Each additional Transformer block added 197,888 parameters. The attention, feed-forward, and layer normalization parameters increase with depth. I expect the four-layer Transformer to take the longest to train because information must pass through more blocks, and more gradients must be calculated during backpropagation.
 
 ### Comprehension Questions
 
 **1. Why does one attention head need multiple heads (multi-head attention)?**
-[Your answer]
+
+By using multiple attention heads, the model can learn different relationships between tokens instead of relying on one head to process all the relationships. Each head can learn its own attention patterns.
 
 **2. What is the role of the feed-forward layer compared to attention?**
-[Your answer]
+
+The feed-forward network expands the token representation, allowing it to process more complex features before returning to its original dimensions. Attention allows tokens to communicate with each other, while the feed-forward network processes each token independently.
 
 **3. What is the purpose of residual connections?**
-[Your answer]
+
+Residual connections provide a direct path for the original information while adding newly processed information. They also help gradients flow through multiple Transformer blocks during backpropagation.
 
 ---
 
