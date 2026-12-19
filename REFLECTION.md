@@ -116,7 +116,7 @@ Before submitting, confirm:
 - [x] References specific moments from my missions
 - [x] Connects to earlier labs (especially Lab 2 and Lab 4)
 - [x] Proofread for clarity and correctness
-- [ ] This file is committed and pushed to GitHub
+- [x] This file is committed and pushed to GitHub
 - [x] No secrets or tokens appear anywhere in this file
 
 ---

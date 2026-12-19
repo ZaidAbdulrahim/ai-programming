@@ -668,12 +668,12 @@ It continues text rather than functioning as a chatbot.
 
 Before submitting, confirm:
 
-- [ ] All seven mission sections complete
-- [ ] Every mission has checkpoint evidence
-- [ ] Every mission has a documented experiment with interpretation
-- [ ] Every mission has all three questions answered in my own words
-- [ ] This file is committed and pushed to GitHub
-- [ ] No secrets or tokens appear anywhere in this file
+- [x] All seven mission sections complete
+- [x] Every mission has checkpoint evidence
+- [x] Every mission has a documented experiment with interpretation
+- [x] Every mission has all three questions answered in my own words
+- [x] This file is committed and pushed to GitHub
+- [x] No secrets or tokens appear anywhere in this file
 
 ---
 
