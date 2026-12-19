@@ -498,51 +498,169 @@ Residual connections provide a direct path for the original information while ad
 
 ## Mission 07 · Bring It to Life
 
-**Date completed:** [Date]
-**Final checkpoint passed:** [Yes / No]
+**Date completed:** December 18, 2026
+**Checkpoint passed:** Yes
 
 ### Final Checkpoint Verification
 
-- [ ] Training and validation losses are finite
-- [ ] Both improve during at least part of training
-- [ ] The model generates without exceeding the context window
-- [ ] Low and high temperatures produce visibly different samples
-- [ ] The checkpoint saves successfully
-- [ ] I can explain why this is a base model, not a chatbot
+- [x] Training and validation losses are finite
+- [x] Both improve during at least part of training
+- [x] The model generates without exceeding the context window
+- [x] Low and high temperatures produce visibly different samples
+- [x] The checkpoint saves successfully
+- [x] I can explain why this is a base model, not a chatbot
 
 ### Checkpoint Evidence
-[Paste loss values, sample outputs, and temperature comparisons here]
+
+Device: NVIDIA Tesla T4 GPU
+Parameters: 824,897
+Training steps: 1,500
+Learning rate: 0.0003
+Training duration: 59.1 seconds
+
+| Step | Training loss | Validation loss |
+| --- | --- | --- |
+| 0 | 4.1665 | 4.1667 |
+| 300 | 2.3981 | 2.4054 |
+| 600 | 2.1170 | 2.1556 |
+| 900 | 1.8999 | 1.9838 |
+| 1200 | 1.7685 | 1.8951 |
+| 1499 | 1.6716 | 1.8201 |
+
+Both losses decreased throughout the recorded training
+steps. Although a gap developed between the two losses,
+validation loss continued to decrease.
+
+Temperature experiment:
+- 0.5: More conservative and recognizable words,
+  but some repetition.
+- 1.0: More variety in words and dialogue.
+- 1.5: More randomness, invented words and spelling errors.
+
+Top-k experiment:
+- 5: Restricted selection and more repetition.
+- 30: Greater variety.
+- 65: All characters in the vocabulary were eligible.
+
+The attention visualization showed that future characters
+remained masked after training. The first attention head
+placed considerable weight on nearby characters.
+
+The model was saved as gpt_checkpoint.pt and successfully
+restored with all 824,897 parameters. The checkpoint was
+committed and pushed to GitHub.
 
 ### Final Experiment
 
 **What I did:**
-[Describe generating from random weights, trained bigram, and trained Transformer using the same prompt]
+
+I compared the output of the untrained Transformer,
+the trained bigram model and the trained Transformer
+using the same ROMEO prompt.
 
 **The three outputs:**
 
 **1. Random Transformer weights:**
-[Paste output]
+
+ROMEO:
+J OgYHbIFPI
+hJMIAQah?StjX !m  k.;XeLY,yU
+IElMPjj-Vy,kAm !EyNYpLDOfQztS-,
+VIZ,n
+RdrcDbmrLc,xCv;MMG?oDnrG?Pf;D!
+vnqpo e&!d-&jnMa:kM&NSoKq
+jlPG-YcoJJ!S,cmYSjgnjGjXPVN,KuT&TmgKMR
+qCVqSJF&Og!:Fx&IZHf 
+,XIq?n BBs.Q?UQS;?Ow?lF
+qcLBBwSlgjyll,,FQGICG?nx!QJxGD
+lTQwsxsygKta&!aLx:FqVF3HI&uIBYUxqjlFQQwmbpe!ODkqj
 
 **2. Trained bigram model:**
-[Paste output]
+
+ROMEO:
+
+K:
+YOLIfe
+Thand nd f my char nd, ozoutnqurnd fe t y e tar ENTo lamstoz!qurd cty wetCallG plgnd heere, t toTithu
+Lereie t
+
+NUSIOfeandaBEnde lzlercthin ?
+NI hareng n?
+
+WhenPUn if lycusthothunir his, bd sWen codith h husuFOounomy he ;
+We wxFLETaren: mnd bek th aag wends
+Thesitobuncomay IS: whedeals bJUCESo d arve fas'
+Souseeron pM.
+Wht f cf wat ofJUSSht thas bisemase meriWAMyo-higatoFro wiWd dje ldi
 
 **3. Trained Transformer:**
-[Paste output]
 
+ROMEO:
+Say but biten sweet thou deve, so how come,
+What that dever she prain wantionalst the a dalub.
+
+GLOUCESTESTER:
+Why, a smay bow the silf it waren prefor moor me.
+
+DUKE VINESNCENTIO:
+When great Edpreason in mide sut.
+
+GLUCESTER:
+It lick you not a et and you were to morn,
+Madam gon you juding her forth
 
 **My comparison:**
-[Compare spelling, punctuation, structure, consistency, and repetition across the three stages. What does this three-stage comparison tell the story of?]
+
+The random Transformer produced random characters without
+meaningful structure. The trained bigram model showed some
+improvement in spelling and spacing, but it was still
+unable to produce meaningful sentences.
+
+The Transformer performed better because it could examine
+more than just the previous character. Embeddings and
+positional information allowed it to represent characters
+and their positions. Multiple attention heads allowed it
+to examine relationships from different perspectives.
+
+The additional Transformer blocks allowed the model to
+process and refine information. During training,
+backpropagation helped the model adjust its parameters
+and improve its predictions.
+
+The trained Transformer produced better spelling,
+punctuation and dialogue structure, although its sentences
+were still not completely meaningful.
+
+The models had different training budgets and sampling
+settings, so this was a qualitative comparison.
 
 ### Comprehension Questions
 
-**1. What three questions must training answer? (What proves training worked?)**
-[Your answer]
+**1. What three questions must training answer?**
+
+Is training loss decreasing? Is validation loss also
+decreasing? Is the generated text becoming more structured?
+
+We need to examine all three to determine whether the
+model is learning and whether it is beginning to overfit.
+We want training and validation loss to trend downward
+together while the generated text improves.
 
 **2. What does temperature change, and what does it not change?**
-[Your answer]
+
+Temperature controls how conservative or random the
+selection of the next token is. It works somewhat like
+a potentiometer by allowing us to adjust the behavior
+of the output. It changes the sampling probabilities,
+but it does not change the learned parameters.
 
 **3. Why is this a base model, not a chatbot?**
-[Your answer]
+
+This model is designed to take input characters and
+predict the next probable character. It was trained on
+Shakespearean text, not trained to follow instructions
+or answer questions about subjects such as geography.
+It continues text rather than functioning as a chatbot.
 
 ---
 
